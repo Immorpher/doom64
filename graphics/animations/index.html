@@ -49,7 +49,7 @@
 
 		<h3>Liquid Effect</h3>
 
-			<p>The "Liquid Effect" is a special flag for a sector. This effect is created in game by taking two sequential textures from the wad, superimposing them over each other, and scrolling them in different directions. This means that when adding new liquid textures, they must be located next to each other in the wad. The names do not matter, only the texture order within the wad. As the liquid effect can only used on floors, liquid textures will be stretched to fit into 64 by 64 map units.</p>
+			<p>The "Liquid Effect" is a special flag for a sector. This effect is created in game by taking two sequential textures from the wad, superimposing them over each other, and scrolling them in different directions. This means that when adding new liquid textures, they must be located next to each other in the wad. The names do not matter, only the texture order within the wad. As the liquid effect can only be used on floors, liquid textures will be stretched to fit into 64 by 64 map units.</p>
 
 		<h2 id="Sequential">Sequential Animations</h2>
 
@@ -68,7 +68,7 @@
 
 			<p><i>Animpic</i> defines the first texture in the sequence of textures to be animated. <i>Restartdelay</i> defines how much of a pause there is between when the animation completes and when it starts over from the beginning. In this case one second. <i>Frames</i> indicates how many textures total there are in the animation. In this particular animation the texture FACE1 and the texture right after it in the wad will be used. <i>Speed</i> is the delay between individual frames of the animation.</p>
 
-			<p>If you run the example wad above, you'll notice that the texture on the left animates, while the texture on the right does not. This is because the texture on the left (FACE1) has an ANIMDEF, but the texture on the right (FACE2) does not. Though FACE2 is used in an animation (because it is the next texture in the wad after FACE1), it will still not be animated when used, because it has no ANIMDEF itself. FACE2 could have an ANIMDEF however, assuming there was another texture after it in the wad. There is nothing that prevents a texture used within a different animation from having it's own animation. The next example will take a look at that.
+			<p>If you run the example wad above, you'll notice that the texture on the left animates, while the texture on the right does not. This is because the texture on the left (FACE1) has an ANIMDEF, but the texture on the right (FACE2) does not. Though FACE2 is used in an animation (because it is the next texture in the wad after FACE1), it will still not be animated when used, because it has no ANIMDEF itself. FACE2 could have an ANIMDEFS entry, however, assuming there was another texture after it in the wad. There is nothing that prevents a texture used within a different animation from having it's own animation. The next example will take a look at that.
 
 		<h3>Moderate Example</h3>
 		
