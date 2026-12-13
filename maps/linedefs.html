@@ -43,28 +43,28 @@
 					<th>Flag Bit</th><th>Editor Setting</th><th>Description</th>
 				</td></tr>
 				</thead><tbody>
-				<tr><td>0x1</td><td>Impassable</td><td>Monsters, players, and projectiles can't cross</td></tr>
+				<tr><td>0x1</td><td>Impassable</td><td>Players and monsters can't cross, but projectiles can</td></tr>
 				<tr><td>0x2</td><td>Block Monsters</td><td>Monsters can't cross</td></tr>
 				<tr><td>0x4</td><td>Double Sided</td><td>Textures can be defined for both sides</td></tr>
 				<tr><td>0x8</td><td>Upper Unpegged</td><td>Align upper texture from ceiling origin</td></tr>
 				<tr><td>0x10</td><td>Lower Unpegged</td><td>Align lower texture from ceiling origin</td></tr>
-				<tr><td>0x20</td><td>Show 1-sided on Automap</td><td>Show line as one-sided with automap (good for secrets)</td></tr>
+				<tr><td>0x20</td><td>One-sided on Automap</td><td>Show line as one-sided on automap (good for secrets). Prevents default monster activation.</td></tr>
 				<tr><td>0x40</td><td>Block Sound</td><td>Prevent sound from alerting monsters across this linedef (sound can still be heard). In practice two linedefs with this flag are required to successfully prevent an alerting sound from traveling.</td></tr>
-				<tr><td>0x80</td><td>Never Show on Automap</td><td>Never show the linedef on automap</td></tr>
-				<tr><td>0x100</td><td>Always Show on Automap</td><td>Always show the linedef on automap</td></tr>
+				<tr><td>0x80</td><td>Hide on Automap</td><td>Never show the linedef on automap, even with the Computer Area Map</td></tr>
+				<tr><td>0x100</td><td>Show on Automap</td><td>Show the linedef on automap from the start</td></tr>
 				<tr><td>0x200</td><td>Render Middle Texture</td><td>Show middle texture (good for windows and cages)</td></tr>
 				<tr><td>0x400</td><td>No Occlusion</td><td>Explicitly allow geometry behind linedef to be rendered</td></tr>
-				<tr><td>0x800</td><td>Block Projectiles</td><td>Block all projectiles, but not hitscans, from passing</td></tr>
+				<tr><td>0x800</td><td>Block Projectiles</td><td>Blocks projectiles, but not hitscans. Also blocks players and monsters in KEX Doom 64.</td></tr>
 				<tr><td>0x1000</td><td>Trigger By Dead Thing</td><td>Activate line action by monster death, monster line crossing, or monster interaction</td></tr>
-				<tr><td>0x20000</td><td>Scroll Left</td><td>Scroll texture to the left</td></tr>
-				<tr><td>0x40000</td><td>Scroll Right</td><td>Scroll texture to the right</td></tr>
-				<tr><td>0x80000</td><td>Scroll Up</td><td>Scroll texture upward</td></tr>
+				<tr><td>0x20000</td><td>Scroll Right</td><td>Scroll texture to the right (overrides Scroll Left)</td></tr>
+				<tr><td>0x40000</td><td>Scroll Left</td><td>Scroll texture to the left</td></tr>
+				<tr><td>0x80000</td><td>Scroll Up</td><td>Scroll texture upward (overrides Scroll Down)</td></tr>
 				<tr><td>0x100000</td><td>Scroll Down</td><td>Scroll texture downward</td></tr>
 				<tr><td>0x200000</td><td>Peg Upper Wall Color</td><td>Begin upper wall gradient from bottom of upper wall</td></tr>
 				<tr><td>0x400000</td><td>Peg Lower Wall Color</td><td>End lower wall gradient at the top of the lower wall</td></tr>
 				<tr><td>0x800000</td><td>Use Wall Color Blending</td><td>Enable colored gradients on wall, otherwise use thing color for the wall</td></tr>
 				<tr><td>0x1000000</td><td>Trigger Only Front Side</td><td>Linedef action can only be activated from the front side</td></tr>
-				<tr><td>0x2000000</td><td>Hide Special on Automap</td><td>Hide that the linedef can be activated on automap</td></tr>
+				<tr><td>0x2000000</td><td>Hide Special on Automap</td><td>Hide the yellow special indicator on automap</td></tr>
 				<tr><td>0x4000000</td><td>Flip Upper Pegged Color</td><td>Flip upper wall gradient direction</td></tr>
 				<tr><td>0x8000000</td><td>Block Player</td><td>(Super EX+ only) Line will only block player and not other things</td></tr>
 				<tr><td>0x10000000</td><td>(not used)</td><td>(not used in the game)</td></tr>
