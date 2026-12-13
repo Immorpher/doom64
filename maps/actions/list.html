@@ -93,7 +93,7 @@
 				<tr><th>Action #</th><th>Line Action</th><th>Macro Action</th><th>Description</th></tr>
 			</thead><tbody>
 				<tr><td>43</td><td>Ceiling Lower to Floor</td><td>Ceiling_LowerToFloor(<i>tag</i>)</td><td>Lowers the tagged ceiling to the height of the floor.</td></tr>
-				<tr><td>44</td><td>Ceiling Lower to 8 Above Floor</td><td>Ceiling_LowerToFloorTwo(<i>tag</i>)<br/>Ceiling_RaiseCrushTwo(<i>tag</i>)</td><td>Lowers the tagged ceiling to the height of the floor and crushes.</td></tr>
+				<tr><td>44</td><td>Ceiling Lower to 8 Above Floor</td><td>Ceiling_LowerToFloorTwo(<i>tag</i>)<br/>Ceiling_RaiseCrushTwo(<i>tag</i>)</td><td>Lowers the tagged ceiling to 8 units above the floor.</td></tr>
 				<tr><td>6</td><td>Ceiling Start Crusher Loop (Fast)</td><td>Ceiling_CrushFastLoop(<i>tag</i>)<br/>Ceiling_RaiseCrush(<i>tag</i>)</td><td>Activates fast crusher moving up and down on tagged sector. Won't stop by itself.</td></tr>
 				<tr><td>25</td><td>Ceiling Start Crusher Loop (Slow)</td><td>Ceiling_CrushSlowLoop(<i>tag</i>)<br/>Ceiling_RaiseCrushOnce(<i>tag</i>)</td><td>Activates slow crusher moving up and down on tagged sector. Won't stop by itself.</td></tr>
 				<tr><td>141</td><td>Ceiling Start Silent Crusher Loop (Fast)</td><td>Ceiling_InstantKill(<i>tag</i>)<br/>Ceiling_SilentCrusher(<i>tag</i>)</td><td>Activates a silent ceiling crusher on tagged sector which perpetually moves.</td></tr>
@@ -112,11 +112,11 @@
 				<tr><th>Action #</th><th>Line Action</th><th>Macro Action</th><th>Description</th></tr>
 			</thead><tbody>
 				<tr><td>10</td><td>Plat Lower 3s Raise</td><td>Plat_DownWaitUp(<i>tag</i>)</td><td>Lowers the tagged floor to the lowest neighboring floor, waits for 3 seconds, and raises back up. Monsters can activate this by default.</td></tr>
-				<tr><td>121</td><td>Plat Lower 3s Raise (Fast)</td><td>Plat_UpWaitDownFast(<i>tag</i>)</td><td>Quickly lowers the tagged floor to the lowest neighboring floor, waits for 3 seconds, and raises back up.</td></tr>
+				<tr><td>121</td><td>Plat Lower 3s Raise (Fast)</td><td>Plat_DownWaitUpFast(<i>tag</i>)</td><td>Quickly lowers the tagged floor to the lowest neighboring floor, waits for 3 seconds, and raises back up.</td></tr>
 				<tr><td>53</td><td>Plat Down Wait Up 3s Loop</td><td>Plat_DownWaitUpLoop(<i>tag</i>)<br/>Plat_PerpetualRaise(<i>tag</i>)</td><td>Lowers the tagged floor to the lowest neighboring floor at slow speed, waits for 3 seconds, and raises back up. Then, repeats forever.</td></tr>
 				<tr><td>54</td><td>Plat Stop Moving</td><td>Plat_Stop(<i>tag</i>)</td><td>Stops the tagged platform, if it is moving.</td></tr>
 				<tr><td>122</td><td>Plat Raise 3s Lower</td><td>Plat_UpWaitDown(<i>tag</i>)</td><td>Raises the tagged floor to the highest neighboring floor, waits for 3 seconds, and lowers back down.</td></tr>
-				<tr><td>123</td><td>Plat Raise 3s Lower (Fast)</td><td>Plat_DownWaitUpFast(<i>tag</i>)</td><td>Quickly raises the tagged floor to the highest neighboring floor, waits for 3 seconds, and lowers back down.</td></tr>
+				<tr><td>123</td><td>Plat Raise 3s Lower (Fast)</td><td>Plat_UpWaitDownFast(<i>tag</i>)</td><td>Quickly raises the tagged floor to the highest neighboring floor, waits for 3 seconds, and lowers back down.</td></tr>
 				<tr><td>22</td><td>Plat Raise to Nearest</td><td>Floor_RaiseToNearestChangeSlow(<i>tag</i>)<br/>Plat_RaiseChange(<i>tag</i>)</td><td>Changes the tagged floor texture to that of the neighboring floor and raises the floor to the next higher neighboring floor.</td></tr>
 				<tr><td>66</td><td>Plat Raise by 24 and Change</td><td>Floor_RaiseTwentyFourChangeSlow(<i>tag</i>)<br/>Plat_RaiseByTwentyFourChange(<i>tag</i>)</td><td>Changes the tagged floor texture to that of the neighboring floor and raises the floor by 24 map units.</td></tr>
 				<tr><td>67</td><td>Plat Raise by 32 and Change</td><td>Floor_RaiseThirtyTwoChangeSlow(<i>tag</i>)<br/>Plat_RaiseByThirtyTwoChange(<i>tag</i>)</td><td>Changes the tagged floor texture to that of the neighboring floor and raises the floor by 32 map units.</td></tr>
@@ -182,7 +182,7 @@
 			<table><thead>
 				<tr><th>Action #</th><th>Line Action</th><th>Macro Action</th><th>Description</th></tr>
 			</thead><tbody>
-				<tr><td>246</td><td>Macro Loop (Tag = Count, Argument = Step)</td><td>loop(<i>times</i>){ }</td><td>In a macro this loops actions within the brackets a given amount of <i>times</i> (see the example). If used as a line action, the line <i>tag</i> will determine the number of <i>times</i> to loop, although it will not loop until this action is triggered again. Use action 204 to set the line of the macro to restart the macro in powers of 10. The first set of actions begins at 10. If a wait is used, the following actions begin at 20, and so on.</td></tr>
+				<tr><td>246</td><td>Macro Loop (Tag = Count, Argument = Step)</td><td>loop(<i>times</i>){ }</td><td>In a macro this loops actions within the brackets a given amount of <i>times</i> (see the example). If used as a line action, the line <i>tag</i> will determine the number of <i>times</i> to loop, although it will not loop until this action is triggered again. Use action 204 to set the line of the macro to restart the macro in increments of 10. The first set of actions begins at 10. If a wait is used, the following actions begin at 20, and so on.</td></tr>
 				<tr><td>248</td><td>Macro Suspend</td><td>Macro_Suspend(<i>id</i>)</td><td>Stops the macro that is currently active. Any actions that were started prior will still finish, such as camera movements. The <i>id</i> is not used.</td></tr>
 				<tr><td>250</td><td>Macro Enable</td><td>Macro_Enable(<i>id</i>)</td><td>Enables the macro referenced to by the <i>id</i> to be activated when triggered. By default this is the state the macros are in.</td></tr>
 				<tr><td>251</td><td>Macro Disable</td><td>Macro_Disable(<i>id</i>)</td><td>Disables the macro referenced to by the <i>id</i> from being activated. Use action 250 to re-enable the macro.</td></tr>
@@ -259,7 +259,7 @@
 				<tr><td>243</td><td>Camera Aim and Move</td><td>Camera_MoveAndAim(<i>tid</i>, <i>nexttid</i>)</td><td>Aim current camera view at thing tagged with <i>tid</i> then gradually move camera position to camera (or thing) tagged with <i>tid + 1</i>. Once the camera reaches thing tagged with <i>tid + 1</i> it will keep moving to things with sequentially higher tags until the next thing tag is missing. <i>nexttid</i> is not used (<a href="../cameras/cameramove.wad">click here for example</a>).</td></tr>
 				<tr><td>225</td><td>Quake (Tag = Tics)</td><td>Quake(<i>tics</i>)</td><td>Shakes the screen for the specified number of tics (30 tics = 1 second) with sound. This sound can bug out if it is playing during a level exit.</td></tr>
 				<tr><td>204</td><td>Set Argument (Tag = Value)</td><td>PushVar(<i>var</i>)</td><td>Sets a global integer (also called macro integer) which is used in combination with other actions and sets the value used in them.</td></tr>
-				<tr><td>240</td><td>Trigger Random Line Group<br/>(Pick random of group)</td><td>Line_TriggerRandomLinesByTag(<i>tag</i>)</td><td>Will trigger a random line out of a set of lines with the same tag. This is not compatible with the "Trigger By Dead Thing" flag on the Doom 64 Remaster.</td></tr>
+				<tr><td>240</td><td>Trigger Random Line Group<br/>(Pick random of group)</td><td>Line_TriggerRandomLinesByTag(<i>tag</i>)</td><td>Will trigger a random line out of up to 16 lines with the same tag. This is not compatible with the "Trigger By Dead Thing" flag on the Doom 64 Remaster.</td></tr>
 				<tr><td>213</td><td>Play Sound (Tag = Sound#)</td><td>Sound_Play(<i>id</i>)</td><td>(Doom 64 EX+) Play specific in-game sound effect based on sound load order</td></tr>
 				<tr><td>215</td><td>Stop Music</td><td>Music_Stop</td><td>(Doom 64 EX+) Stops the music currently playing</td></tr>
 				<tr><td>216</td><td>Change Music (Tag = Music#)</td><td>Music_Change(<i>id</i>)</td><td>(Doom 64 EX+) Plays music track corresponding to MUSAMB##</td></tr>
