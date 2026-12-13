@@ -115,9 +115,9 @@
 					<tr><th>Name</th><th>Editor<br/>Number</th><th>Health</th><th>Reaction<br/>Time</th><th>Pain<br/>Chance</th><th>Speed</th><th>Width</th><th>Height</th><th>Mass</th><th>Projectile<br/>Damage</th><th>Flags</th><th>Palette</th><th>Opacity</th></tr>
 				</thead>
 				<tbody>
-					<tr><td>Marine Bot (Red)</td><td>3008</td><td>100</td><td>0</td><td>255</td><td>16</td><td>32</td><td>87</td><td>100</td><td>0</td><td>S|X|G|D|K|M</td><td>1</td><td>255</td></tr>
+					<tr><td>Marine Bot (Red, Gibs)</td><td>3008</td><td>100</td><td>0</td><td>255</td><td>16</td><td>32</td><td>87</td><td>100</td><td>0</td><td>S|X|G|D|K|M</td><td>1</td><td>255</td></tr>
 					<tr><td>Marine Bot (Aqua)</td><td>3009</td><td>100</td><td>0</td><td>255</td><td>16</td><td>32</td><td>87</td><td>100</td><td>0</td><td>S|X|G|D|K|M</td><td>2</td><td>255</td></tr>
-					<tr><td>Marine Bot (Green)</td><td>3010</td><td>100</td><td>0</td><td>255</td><td>0</td><td>32</td><td>87</td><td>100</td><td>0</td><td>S|X|G|D|K|M</td><td>0</td><td>255</td></tr>
+					<tr><td>Marine Bot (Green, Stationary, Gibs)</td><td>3010</td><td>100</td><td>0</td><td>255</td><td>0</td><td>32</td><td>87</td><td>100</td><td>0</td><td>S|X|G|D|K|M</td><td>0</td><td>255</td></tr>
 					<tr><td>Bull Demon (Pinky)</td><td>3002</td><td>150</td><td>8</td><td>180</td><td>12</td><td>44</td><td>100</td><td>400</td><td>0</td><td>S|X|G|K</td><td>0</td><td>255</td></tr>
 					<tr><td>Spectre</td><td>58</td><td>150</td><td>8</td><td>180</td><td>12</td><td>50</td><td>100</td><td>400</td><td>0</td><td>S|X|G|K</td><td>1</td><td>255 to 48</td></tr>
 					<tr><td>Mancubus</td><td>67</td><td>600</td><td>8</td><td>80</td><td>8</td><td>60</td><td>108</td><td>1000</td><td>0</td><td>S|X|G|K</td><td>0</td><td>255</td></tr>
@@ -138,7 +138,7 @@
 				
 				<p>The Spectre will spawn in at full opacity, however when alerted their opacity will reduce to 48 (out of 255) making them much harder to see. Monsters have a period of invincibility when they fade in via a Doom 64 spawn action, however Spectres are always vulnerable.</p>
 				
-				<p>The Marine Bots will attack other monsters upon sight but not the player. However they will attack the player if alerted by sound (gun shot). They can drop down cliffs of any height.</p>
+				<p>The Marine Bots will attack other monsters upon sight but not the player. However they will attack the player if alerted by sound (gun shot). They can drop down cliffs of any height. The red and green Marine Bots always gib upon death, while the aqua Marine Bot has a normal death animation and only gibs when overkilled. The red and green Marine Bots deal more damage per shot, while the aqua Marine Bot can aim vertically. The green Marine Bot cannot walk but can still turn and attack.</p>
 				
 				<p>The Titlemap Cyberdemon will constantly shoot rockets at anything one tag higher than its own tag. So if the Titlemap Cyberdmon is tagged 99, it will constantly attack the thing with tag 100. After that thing dies, it will keep attacking that spot. It does not have a death animation, it just vanishes, and it cannot trigger linedefs upon death.</p>
 				
