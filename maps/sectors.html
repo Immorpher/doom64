@@ -45,48 +45,48 @@
 			</thead><tbody>
 				<tr>
 					<td>0x01</td>
-					<td>Echo sounds</td>
-					<td>Reverb effect applied to sounds while in sector</td>
+					<td>Light Echo</td>
+					<td>Light reverb applied to sounds originating in sector (takes precedence over Heavy Echo)</td>
 				</tr>
 				<tr>
 					<td>0x02</td>
-					<td>Heavy Echo Sounds</td>
-					<td>Heavy reverb effect applied to sounds while in sector</td>
+					<td>Heavy Echo</td>
+					<td>Heavy reverb applied to sounds originating in sector</td>
 				</tr>
 				<tr>
 					<td>0x04</td>
 					<td>Liquid Effect</td>
-					<td>Water effect (floors only). Blends two floor textures together (next texture is selected).</td>
+					<td>Water effect (floors only). Blends the selected texture with the next texture, scrolling them in perpendicular directions.</td>
 				</tr>
 				<tr>
 					<td>0x08</td>
 					<td>Sync Specials</td>
-					<td>All flagged sectors sync with unflagged lowest-numbered sector of same special type</td>
+					<td>Syncs lighting with the lowest-numbered unflagged sector of the same lighting effect type, which must precede this sector</td>
 				</tr>
 				<tr>
 					<td>0x10</td>
-					<td>Toggle Fast Scrolling</td>
-					<td>Scrolling floors/ceilings will scroll at twice the speed</td>
+					<td>Fast Scrolling</td>
+					<td>Scrolling floors/ceilings will scroll at three times the normal speed</td>
 				</tr>
 				<tr>
 					<td>0x20</td>
 					<td>Secret</td>
-					<td>Count as secret when entering this sector</td>
+					<td>Count as secret when the player touches the sector floor</td>
 				</tr>
 				<tr>
 					<td>0x40</td>
 					<td>Damage x5</td>
-					<td>Damage player x5 (additive with other damage flags)</td>
+					<td>Deals 5 damage periodically while touching the floor (additive with other damage flags)</td>
 				</tr>
 				<tr>
 					<td>0x80</td>
 					<td>Damage x10</td>
-					<td>Damage player x10 (additive with other damage flags)</td>
+					<td>Deals 10 damage periodically while touching the floor (additive with other damage flags)</td>
 				</tr>
 				<tr>
 					<td>0x100</td>
 					<td>Damage x20</td>
-					<td>Damage player x20 (additive with other damage flags)</td>
+					<td>Deals 20 damage periodically while touching the floor (additive with other damage flags). Occasionally bypasses the Radiation Shield.</td>
 				</tr>
 				<tr>
 					<td>0x200</td>
@@ -95,18 +95,18 @@
 				</tr>
 				<tr>
 					<td>0x400</td>
-					<td>Set Ceiling Scroll</td>
+					<td>Ceiling Scroll</td>
 					<td>Enable ceiling scrolling</td>
 				</tr>
 				<tr>
 					<td>0x800</td>
-					<td>Set Floor Scroll</td>
-					<td>Enable floor scrolling</td>
+					<td>Floor Scroll</td>
+					<td>Enable floor scrolling and push the player along the floor</td>
 				</tr>
 				<tr>
 					<td>0x1000</td>
 					<td>Scroll Left</td>
-					<td>Scroll floor/ceiling west</td>
+					<td>Scroll floor/ceiling west (overrides Scroll Right)</td>
 				</tr>
 				<tr>
 					<td>0x2000</td>
@@ -116,7 +116,7 @@
 				<tr>
 					<td>0x4000</td>
 					<td>Scroll Up</td>
-					<td>Scroll floor/ceiling north</td>
+					<td>Scroll floor/ceiling north (overrides Scroll Down)</td>
 				</tr>
 				<tr>
 					<td>0x8000</td>
@@ -133,7 +133,7 @@
 			<table>
 			<thead>
 				<tr>
-					<th>Flag Bit</th>
+					<th>Special Number</th>
 					<th>Editor Setting</th>
 					<th>Description</th>
 				</tr>
@@ -151,12 +151,12 @@
 				<tr>
 					<td>2</td>
 					<td>Light Strobe (0.5 sec)</td>
-					<td>Light which brightens every half-second</td>
+					<td>Light brightens for 0.1 sec, then returns to normal for 0.5 sec</td>
 				</tr>
 				<tr>
 					<td>3</td>
 					<td>Light Strobe (1 sec)</td>
-					<td>Light which brightens every second</td>
+					<td>Light brightens for 0.1 sec, then returns to normal for 1 sec</td>
 				</tr>
 				<tr>
 					<td>8</td>
@@ -181,37 +181,37 @@
 				<tr>
 					<td>202</td>
 					<td>Bright Light Strobe (0.1 sec)</td>
-					<td>Very bright light flashes every tenth of a second</td>
+					<td>Very bright flash lasting 1 tic, followed by 0.1 sec of normal lighting</td>
 				</tr>
 				<tr>
 					<td>204</td>
 					<td>Light Strobe (0.3 sec)</td>
-					<td>Light which brightens every third of a second</td>
+					<td>Light brightens for 0.1 sec, then returns to normal for 7 tics (0.23 sec)</td>
 				</tr>
 				<tr>
 					<td>205</td>
 					<td>Sequence Starter</td>
-					<td>Starts a sequence of glowing lights.</td>
+					<td>Starts a traveling pulse of light through connected sectors with sequential tags.</td>
 				</tr>
 				<tr>
 					<td>206</td>
 					<td>Light Strobe (3 sec)</td>
-					<td>Light which brightens every three seconds</td>
+					<td>Light brightens for 0.1 sec, then returns to normal for 3 sec</td>
 				</tr>
 				<tr>
 					<td>208</td>
 					<td>Bright Light Strobe (0.2 sec)</td>
-					<td>Very bright light flashes every fifth of a second</td>
+					<td>Very bright flash lasting 1 tic, followed by 0.2 sec of normal lighting</td>
 				</tr>
 				<tr>
 					<td>666</td>
-					<td>Instant Kill</td>
-					<td>Instantly kills any thing which gets crushed</td>
+					<td>Instant Kill (Crushing)</td>
+					<td>Instantly kills players and monsters when compressed by moving floors or ceilings.</td>
 				</tr>
 				<tr>
 					<td>999</td>
-					<td>Blind To Monsters (BSP64 En.)</td>
-					<td>Monsters are blind to sector with BSP64 Enhanced</td>
+					<td>Blind To Monsters (ELF/Enh.)</td>
+					<td>Monsters are blind to sector (BSP64 Enhanced / ELFBSP)</td>
 				</tr>
 			</tbody>
 			</table>
