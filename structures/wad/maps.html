@@ -12,9 +12,9 @@
 	<meta property="og:image:height" content="630" />
 	<meta name="twitter:card" content="summary_large_image" />
 	<meta name="viewport" content="width=device-width,initial-scale=1">
-	<script src="../scripts.js" type="text/JavaScript"></script>
-	<link rel="stylesheet" href="../style.css" />
-	<link rel="icon" type="image/x-icon" href="../favicon.svg" />
+	<script src="../../scripts.js" type="text/JavaScript"></script>
+	<link rel="stylesheet" href="../../style.css" />
+	<link rel="icon" type="image/x-icon" href="../../favicon.svg" />
 </head>
 <body>
 	<div id="navigation"></div>
@@ -23,7 +23,7 @@
 	
 		<h1>Map Format</h1>
 		
-			<p>Originally Doom 64 maps were separate WADs within the main WAD which helped with compression purposes. Each map contains 14 lumps, in specific order, which describe the map geometry, behavior, and contents. The format is the same for the Nintendo 64 engines and the PC engines, except the PC versions use number hashes for textures (see <a href="../graphics/textures/hashing.html">Texture Hashing</a>). All numbers are stored <b>little-endian</b>, and "int16" and "uint16" mean signed and unsigned 16-bit values. A "map unit" is one unit in the map editor. Heights and positions are plain whole numbers except for the vertices, which are 16.16 fixed point.</p>
+			<p>Originally Doom 64 maps were separate WADs within the main WAD which helped with compression purposes. Each map contains 14 lumps, in specific order, which describe the map geometry, behavior, and contents. The format is the same for the Nintendo 64 engines and the PC engines, except the PC versions use number hashes for textures (see <a href="../../graphics/textures/hashing.html">Texture Hashing</a>). All numbers are stored <b>little-endian</b>, and "int16" and "uint16" mean signed and unsigned 16-bit values. A "map unit" is one unit in the map editor. Heights and positions are plain whole numbers except for the vertices, which are 16.16 fixed point.</p>
 			
 			<ul>
 				<li><a href="#THINGS">THINGS</a></li>
@@ -39,7 +39,13 @@
 				<li><a href="#LEAFS">LEAFS</a></li>
 				<li><a href="#LIGHTS">LIGHTS</a></li>
 				<li><a href="#MACROS">MACROS</a></li>
+			</ul>
+			
+			<p>In addition to prior original lumps, modern maps add a few optional lumps.</p>
+			
+			<ul>
 				<li><a href="#SCRIPTS">SCRIPTS</a></li>
+				<li><a href="#ENHANCED">ENHANCED</a></li>
 			</ul>
 	
 		<h2 id="THINGS">THINGS</h2>
@@ -95,7 +101,7 @@
 					<td>2</td>
 					<td>int16</td>
 					<td><code>flags</code></td>
-					<td><a href="../maps/things/index.html">Things flags</a>.</td>
+					<td><a href="../../maps/things/index.html">Things flags</a>.</td>
 				</tr>
 				<tr>
 					<td>12</td>
@@ -146,7 +152,7 @@
 					<td>2</td>
 					<td>uint16</td>
 					<td><code>special</code></td>
-					<td><a href="../maps/linedefs.html">Activation type (specials)</a>.</td>
+					<td><a href="../../maps/linedefs.html">Activation type (specials)</a>.</td>
 				</tr>
 				<tr>
 					<td>10</td>
@@ -472,7 +478,7 @@
 					<td>2</td>
 					<td>int16</td>
 					<td><code>special</code></td>
-					<td><a href="../maps/sectors.html#Specials">Sector special</a>.</td>
+					<td><a href="../../maps/sectors.html#Specials">Sector special</a>.</td>
 				</tr>
 				<tr>
 					<td>20</td>
@@ -486,7 +492,7 @@
 					<td>2</td>
 					<td>int16</td>
 					<td><code>flags</code></td>
-					<td><a href="../maps/sectors.html#Flags">Sector flags</a>.</td>
+					<td><a href="../../maps/sectors.html#Flags">Sector flags</a>.</td>
 				</tr>
 			</tbody></table>
 
@@ -497,7 +503,7 @@
 
 		<h2 id="BLOCKMAP">BLOCKMAP</h2>
 
-			<p>A grid of 128&times;128 map unit blocks listing the linedefs in each block, used for collision. Each block has variable size. A maximum of 65,534 bytes is allowed (see <a href="../maps/index.html">Maps</a>).</p>
+			<p>A grid of 128&times;128 map unit blocks listing the linedefs in each block, used for collision. Each block has variable size. A maximum of 65,534 bytes is allowed (see <a href="../../maps/index.html">Maps</a>).</p>
 			<table>
 			<thead>
 				<tr>
@@ -681,20 +687,23 @@
 					<td>2</td>
 					<td>int16</td>
 					<td><code>special</code></td>
-					<td><a href="../maps/actions/list.html">Line action number</a>.</td>
+					<td><a href="../../maps/actions/list.html">Line action number</a>.</td>
 				</tr>
 			</tbody></table>
 			<p>The end entry that follows each macro's actions is stored in the file as all zeros. The engine never runs it, since an id of 0 ends the macro. When a macro is disabled by the macro toggle actions, its first id is stored as a negative number at runtime.</p>
 
 
 		<h2 id="SCRIPTS">SCRIPTS (PC)</h2>
-			<p>On maps made on PC, you will often find an additional lump called scripts. This is a text entry which has uncompiled scripts that are compiled with BLAM. This does not exist on the original Nintendo 64 maps.</p>
+			<p>Maps made with Doom Builder 64 often include an extra lump called SCRIPTS. It holds the map's macro scripts as editable text, which BLAM compiles into the MACROS lump. The game runs the compiled MACROS data, not the text. The original Nintendo 64 maps don't include a SCRIPTS lump.</p>
 		
+		<h2 id="ENHANCED">ENHANCED (Doom 64 Enhanced)</h2>
+			<p>The ENHANCED lump is an additional lump, for the Doom 64 Enhanced format, which gives node builders additional instructions. It starts as plain text, headed FS2, that links receptor sectors and linedefs to donors for false surfaces, floating sectors and wall bands. It can also hold settings such as clip grid density, hiding flats or lines, and editor labels. When the map is built, the text appended by a recovery record that stores the original map data, so the map can still be edited later.</p>
+			
 	</div>
 
 	<div id="footer"></div>
 	<script>
-	layout("../");
+	layout("../../");
 	</script>
 </body>
 </html>

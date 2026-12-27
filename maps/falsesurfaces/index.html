@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title id="title">False Surfaces</title>
+	<meta property="og:title" content="False Surfaces" />
+	<meta property="og:site_name" content="Doom 64 Compendium" />
+	<meta property="og:description" content="Doom 64 Compendium documents the Doom 64 engine, its ports, and how to build content for them." />
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://www.doom64.com/" />
+	<meta property="og:image" content="https://www.doom64.com/d64c.png" />
+	<meta property="og:image:width" content="1200" />
+	<meta property="og:image:height" content="630" />
+	<meta name="twitter:card" content="summary_large_image" />
+	<meta name="viewport" content="width=device-width,initial-scale=1">
+	<script src="../../scripts.js" type="text/JavaScript"></script>
+	<link rel="stylesheet" href="../../style.css" />
+	<link rel="icon" type="image/x-icon" href="../../favicon.svg" />
+</head>
+<body>
+	<div id="navigation"></div>
+	
+	<div id="content">
+	
+		<h1>False Surfaces</h1>
+		
+			<p>A false surface is a floor, ceiling or wall that the player can see but that isn't physically there. The player and monsters still use the sector's real floor and ceiling, while an extra surface is drawn at a different height over the same area. This works because Doom 64 saves the shape of every floor and ceiling piece in the map, in the LEAFS lump, whereas Doom and Doom II work these shapes out while drawing. A compatible node builder, such as BSP64 Enhanced, takes texture and height information from a "donor sector" and links it to an additional LEAFS entry covering an existing area (or adds extra wall segments for walls). It then adds a fork to the binary space partition (BSP) tree so the game draws the additional geometry but never treats it as solid. Doom 64's 3D renderer draws it like any other surface.</p>
+		
+			<p>Because false surfaces require an unusual map structure, the Doom 64 Enhanced map format was created. It is the same as the Doom 64 PC format, 	except for an additional ENHANCED lump. This lump records which sectors and linedefs are donors and links them to receptor sectors and linedefs, where the node builder places the additional surfaces. The following sections describe how Doom Builder 64 Classic and BSP64 Enhanced work together to build false surfaces in this format.</p>
+		
+		<h2>Floating Sectors</h2>
+		
+			<p>A floating sector is a sector that appears to hang in mid-air, with a top, an underside, and sides. It can serve as a platform, beam, or block with open space visible above and below it. Players and monsters will pass through it, and it can't be stood on in general. However invisible sectors can be used to give it a physical interaction.</p>
+			
+			<p>To create one in the Doom 64 Enhanced configuration, in Sectors Mode of Doom Builder 64 Classic, select the sector that marks where the slab should appear. Its outline becomes the slab's shape and choose "Create Floating Sector". The editor creates a separate donor sector and shows the link between the two. With the donor sector you can set the heights, floor, and ceiling textures. The floor texture appears on the bottom (facing down) and the ceiling texture appears on the top (facing upward). The linked linedefs also allow you to dermine the walls of the floating sector.</p>
+			
+			<img src="floatingsector.png" alt="Floating Sector" style="width: 400px; height: 400px; image-rendering: pixelated" />
+		
+		<h2>False Flats</h2>
+		
+			<p>A false flat is a horizontal surface drawn at a height where there is no real floor. Players, monsters and items pass through it and rest on the sector's real floor. It can be used for deep water or lava that you sink into, or to hide a pit. A false surface is similar to a floating sector with no thickness, but it is created with its own tool and takes only a single height from its donor.</p>
+			
+			<p>To create one in the Doom 64 Enhanced configuration using Doom Builder 64 Classic, set the real sector's floor to where you want players to stand, such as the bottom of a pool. In Sectors Mode, select that sector and choose "Create False Flat". The editor creates a separate donor sector and shows the link between the two. Set the donor's floor height to where you want the false floor to appear. Set the donor's floor flat for the view from above, and its ceiling flat for the view from below. To move it with actions, give the donor a tag then action 212 moves the top face, 210 moves the underside, and 214 moves both together.</p>
+		
+			<img src="falseflat.png" alt="False Flat" style="width: 400px; height: 400px; image-rendering: pixelated" />
+			
+		<h2>Wall Bands</h2>
+		
+			<p>A wall band is a strip of wall texture drawn between two heights of your choosing, without having to reach the real floor or ceiling. It can be used for railings, hanging signs, floating trim or a second texture on an existing wall. It is purely visual, so players and monsters aren't stopped by the band itself.</p>
+			
+			<p>To create one, in Doom Builder 64 Classic, use the Doom 64 Enhanced map configuration. Then in Linedefs Mode, select the linedef where the band should appear. Here choose "Create Wall Surface" and the editor creates a separate donor and shows the link between the two. Now the editor will only show a donor line in the 2D view, but if you select it with the sector tool you can adjust the heights and color gradient. Set the donor sector's floor height to the bottom of the band and its ceiling height to the top. The middle texture determines the band's texture. To move it with actions, give the donor a tag then action 212 moves the bottom edge, 210 moves the top edge, and 214 moves the whole band.</p>
+			
+			<img src="wallband.png" alt="Wall Band" style="width: 400px; height: 400px; image-rendering: pixelated" />
+		
+		<h2>Clip Grid Density</h2>
+		
+			<p>Doom 64 doesn't check, pixel by pixel, whether a sprite is in front of or behind a floor. Walls can cut off sprites, but floors and ceilings don't in the same way. This matters for false surfaces, where a monster or item should look partly submerged. If the false floor is one large piece, there is little or nothing to paint over the sprite when it clips, and it can appear through the surface. The "Clip Grid Density" cuts the false surface into smaller squares, giving the game more pieces to draw around each sprite. Finer grids usually look better but make the map much larger in size. However, too many dense grids can cause graphical glitches.</p>
+			
+			<p>When creating a floating sector or a false flat, there will be additional options on the donor sector for "Top Grid Clip Density" and "Bottom Clip Grid Density". When adjusting the clip grid density, start with no grid then try 32 or 16 map units until the sprite clipping looks good enough in game. You will only need to focus on the surface in the player's view.</p>
+			
+			<p>Additionally the clip grid density can help when flats cross each other, as flats are layered according to their starting heights. Thus in some cases a higher clip grid density can make the surface crossing effect, such as water raising from the floor, look more realistic.</p>
+		
+	</div>
+
+	<div id="footer"></div>
+	<script>
+	layout("../../");
+	</script>
+</body>
+</html>
